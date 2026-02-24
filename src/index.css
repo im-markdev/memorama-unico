@@ -113,7 +113,7 @@ button:focus-visible {
 }
 
 .app-container {
-  margin-top: 1vh;
+
   display: flex;
   flex-direction: column;
   gap: 1em;
@@ -121,8 +121,14 @@ button:focus-visible {
 
 .game-board {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
   gap: 1em;
+}
+.game-board.grid-easy {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.game-board.grid-hard {
+  grid-template-columns: repeat(6, 1fr);
 }
 
 .card {
@@ -327,4 +333,55 @@ button:focus-visible {
   transform: scale(1.05);
   filter: brightness(1.2);
   color: #535bf2;
+}
+/*Timer display*/
+.score-timer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5em 1em;
+  background-color: #2a2a2a;
+  border-radius: 8px;
+  color: white;
+}
+.timer-display.low-time {
+  border-color: #ff4747;
+  color: #ff4747;
+  transform: scale(1.1);
+  animation: pulse 0.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+.timer-display.bonus-time {
+  border-color: #24dfa7;
+  color: #40e74e;
+  transform: scale(1.1);
+  animation: pulse 0.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+/*footer*/
+.mode-description-container {
+  height: 20px;
+  margin-top: 10px;
+}
+
+.mode-description-text {
+  font-size: 1.5rem;
+  color: #535bf2;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
 }
